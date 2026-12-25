@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP GIÁO DỤC ĐỊA PHƯƠNG KHỐI 7 CUỐI HỌC KỲ 1</title>
+    <style>
+        /* =========================================================
+           BẢNG MÀU CHỦ ĐỀ "ĐẤT SEN HỒNG" ĐỒNG THÁP (100% CSS THUẦN)
+           ========================================================= */
+        :root {
+            --pink-dark: #b0124a;
+            --pink-main: #d81b60;
+            --pink-mid: #ec407a;
+            --pink-soft: #fce4ec;
+            --pink-border: #f8bbd0;
+
+            --green-dark: #1b5e20;
+            --green-main: #2e7d32;
+            --green-soft: #e8f5e9;
+            --green-border: #a5d6a7;
+
+            --amber-main: #f59e0b;
+            --amber-dark: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-border: #fcd34d;
+
+            --red-main: #dc2626;
+            --red-soft: #fef2f2;
+            --red-border: #fecaca;
+
+            --bg-cream: #fff8fa;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #52606d;
+            --border-light: #e5e7eb;
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --shadow-sm: 0 2px 8px rgba(216, 27, 96, 0.06);
+            --shadow-md: 0 8px 24px rgba(216, 27, 96, 0.10);
+            --shadow-lg: 0 14px 36px rgba(27, 94, 32, 0.12);
+        }
+
+        /* Reset cơ bản */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Tiện ích khung chứa */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            scroll-margin-top: 82px;
+            padding: 56px 0;
+        }
+
+        /* =========================================================
+           THANH ĐIỀU HƯỚNG CỐ ĐỊNH PHÍA TRÊN (NAVBAR)
+           ========================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 2px solid var(--pink-border);
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--pink-main);
+            font-weight: 800;
+            font-size: 1.05rem;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--pink-mid), var(--pink-main));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-text small {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--green-main);
+            line-height: 1.1;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--pink-soft);
+            color: var(--pink-main);
+        }
+
+        .nav-progress-pill {
+            background-color: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--pink-soft);
+            border: 1px solid var(--pink-border);
+            color: var(--pink-main);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           HERO / TRANG CHỦ
+           ========================================================= */
+        .hero {
+            background: linear-gradient(135deg, #fff0f5 0%, #fff8fa 55%, #e8f5e9 100%);
+            border-bottom: 1px solid var(--pink-border);
+            padding: 52px 0 64px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--pink-border);
+            color: var(--pink-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--green-dark);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--pink-main);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 440px;
+            margin-bottom: 28px;
+        }
+
+        .hero-stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-stat-card strong {
+            display: block;
+            font-size: 1.45rem;
+            color: var(--pink-main);
+            line-height: 1.2;
+        }
+
+        .hero-stat-card span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-art {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-art svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+        }
+
+        /* =========================================================
+           NÚT BẤM CHUẨN (BUTTONS)
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink-mid), var(--pink-main));
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(216, 27, 96, 0.28);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 22px rgba(216, 27, 96, 0.38);
+            transform: translateY(-1px);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(27, 94, 32, 0.22);
+        }
+
+        .btn-green:hover {
+            box-shadow: 0 8px 20px rgba(27, 94, 32, 0.32);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--green-dark);
+            border-color: var(--green-border);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-soft);
+        }
+
+        .btn-danger-outline {
+            background: var(--red-soft);
+            color: var(--red-main);
+            border-color: var(--red-border);
+        }
+
+        .btn-danger-outline:hover {
+            background: #fee2e2;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        }
+
+        /* =========================================================
+           TIÊU ĐỀ MỤC
+           ========================================================= */
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-tag.pink {
+            background: var(--pink-soft);
+            color: var(--pink-main);
+        }
+
+        .section-tag.amber {
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 2.8vw, 2rem);
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* =========================================================
+           MỤC TIÊU ÔN TẬP
+           ========================================================= */
+        .objectives-section {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .obj-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--pink-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .obj-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .obj-card.green-theme {
+            background: #f4fbf5;
+            border-color: var(--green-border);
+        }
+
+        .obj-card.amber-theme {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+        }
+
+        .obj-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--pink-main);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .obj-card.green-theme .obj-num {
+            background: var(--green-main);
+        }
+
+        .obj-card.amber-theme .obj-num {
+            background: var(--amber-main);
+        }
+
+        .obj-card h3 {
+            font-size: 1.12rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .obj-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           BẢNG ĐIỀU KHIỂN ÔN TẬP TRẮC NGHIỆM
+           ========================================================= */
+        .control-panel {
+            background: #ffffff;
+            border: 1px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+        }
+
+        .mode-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: var(--bg-cream);
+            border: 1px solid var(--pink-border);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--pink-main);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(216, 27, 96, 0.25);
+        }
+
+        .mode-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+            color: var(--green-dark);
+            padding: 8px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink-main), var(--amber-main), var(--green-main));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .q-map-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .q-map {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+        }
+
+        .q-num-btn {
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .q-num-btn:hover {
+            border-color: var(--pink-mid);
+            background: var(--pink-soft);
+        }
+
+        .q-num-btn.answered {
+            background: var(--pink-soft);
+            border-color: var(--pink-mid);
+            color: var(--pink-dark);
+        }
+
+        .q-num-btn.correct {
+            background: var(--green-main);
+            border-color: var(--green-dark);
+            color: #ffffff;
+        }
+
+        .q-num-btn.wrong {
+            background: var(--red-main);
+            border-color: #b91c1c;
+            color: #ffffff;
+        }
+
+        .filter-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red-main);
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .filter-banner.show {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           THẺ CÂU HỎI TRẮC NGHIỆM
+           ========================================================= */
+        .quiz-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .q-card.correct {
+            border-color: var(--green-main);
+            background: #fbfffb;
+        }
+
+        .q-card.wrong {
+            border-color: var(--red-main);
+            background: #fffafa;
+        }
+
+        .q-card.highlight {
+            box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.25);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .q-badge {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+            border: 1px solid var(--pink-border);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .q-status {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+
+        .q-status.correct {
+            background: var(--green-soft);
+            color: var(--green-dark);
+        }
+
+        .q-status.wrong {
+            background: var(--red-soft);
+            color: var(--red-main);
+        }
+
+        .q-status.selected {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        .q-title {
+            font-size: clamp(1.35rem, 3.2vw, 2rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 18px;
+            line-height: 1.4;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            background: #ffffff;
+            border: 2px solid var(--border-light);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: clamp(1.35rem, 3.2vw, 2rem);
+            line-height: 1.45;
+            color: var(--text-main);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            transition: all 0.16s ease;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--pink-mid);
+            background: var(--pink-soft);
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .opt-btn.selected {
+            border-color: var(--pink-main);
+            background: var(--pink-soft);
+            font-weight: 600;
+        }
+
+        .opt-btn.selected .opt-letter {
+            background: var(--pink-main);
+            color: #ffffff;
+        }
+
+        .opt-btn.correct {
+            border-color: var(--green-main);
+            background: var(--green-soft);
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        .opt-btn.correct .opt-letter {
+            background: var(--green-main);
+            color: #ffffff;
+        }
+
+        .opt-btn.wrong {
+            border-color: var(--red-main);
+            background: var(--red-soft);
+            color: #991b1b;
+            font-weight: 600;
+        }
+
+        .opt-btn.wrong .opt-letter {
+            background: var(--red-main);
+            color: #ffffff;
+        }
+
+        .q-actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .q-feedback {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.correct {
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+            color: var(--green-dark);
+        }
+
+        .q-feedback.wrong {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: #78350f;
+        }
+
+        .submit-bottom-wrap {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .submit-bottom-wrap p {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           TỔNG KẾT & ĐÁNH GIÁ CUỐI BÀI (BIỂU ĐỒ SVG)
+           ========================================================= */
+        .summary-section {
+            background: #ffffff;
+            border-top: 1px solid var(--pink-border);
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffffff 50%, #e8f5e9 100%);
+            border: 2px solid var(--pink-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .chart-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .donut-svg {
+            width: 210px;
+            height: 210px;
+            transform: rotate(-90deg);
+        }
+
+        .donut-bg {
+            fill: none;
+            stroke: #e5e7eb;
+            stroke-width: 18;
+        }
+
+        .donut-correct {
+            fill: none;
+            stroke: var(--green-main);
+            stroke-width: 18;
+            stroke-linecap: butt;
+            transition: stroke-dasharray 0.6s ease;
+        }
+
+        .donut-wrong {
+            fill: none;
+            stroke: var(--red-main);
+            stroke-width: 18;
+            stroke-linecap: butt;
+            transition: stroke-dasharray 0.6s ease, stroke-dashoffset 0.6s ease;
+        }
+
+        .donut-box {
+            position: relative;
+            width: 210px;
+            height: 210px;
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-score {
+            font-size: 2.35rem;
+            font-weight: 900;
+            color: var(--pink-main);
+            line-height: 1.05;
+        }
+
+        .donut-sub {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .rank-pill {
+            margin-top: 16px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.94rem;
+            font-weight: 800;
+            background: #e5e7eb;
+            color: var(--text-main);
+        }
+
+        .rank-pill.pass {
+            background: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-border);
+        }
+
+        .rank-pill.fail {
+            background: var(--red-soft);
+            color: var(--red-main);
+            border: 1px solid var(--red-border);
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.6rem;
+            line-height: 1.15;
+        }
+
+        .stat-box.c strong { color: var(--green-main); }
+        .stat-box.w strong { color: var(--red-main); }
+        .stat-box.u strong { color: var(--text-muted); }
+
+        .stat-box span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .comment-box {
+            background: #ffffff;
+            border-left: 5px solid var(--pink-main);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .comment-box h3 {
+            font-size: 1.02rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .comment-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .summary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* =========================================================
+           HIỆU ỨNG ĂN MỪNG (CONFETTI CSS/JS THUẦN)
+           ========================================================= */
+        #celebration-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2000;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 16px;
+            border-radius: 3px;
+            opacity: 0.95;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+           ========================================================= */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1f2937;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.28s ease;
+            pointer-events: none;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+        footer {
+            margin-top: auto;
+            background: var(--green-dark);
+            color: #e8f5e9;
+            text-align: center;
+            padding: 26px 20px;
+            border-top: 4px solid var(--pink-main);
+        }
+
+        footer strong {
+            display: block;
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* =========================================================
+           TƯƠNG THÍCH ĐA THIẾT BỊ (MOBILE, TABLET, LAPTOP, SMART TV)
+           ========================================================= */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .summary-card {
+                grid-template-columns: 1fr;
+            }
+            .hero-grid {
+                text-align: center;
+            }
+            .hero p,
+            .hero-stats {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 20px 18px;
+                border-bottom: 2px solid var(--pink-border);
+                box-shadow: var(--shadow-md);
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .q-map {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .summary-card {
+                padding: 22px 16px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            html {
+                font-size: 17.5px;
+            }
+            .container {
+                max-width: 1280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LỚP HIỆU ỨNG ĂN MỪNG -->
+    <div id="celebration-layer" aria-hidden="true"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#trang-chu" class="brand">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+                        <path d="M12 3c-1.8 2.8-2.8 5.8-2.8 8.4 0 2.3 1.2 4.1 2.8 5.1 1.6-1 2.8-2.8 2.8-5.1C14.8 8.8 13.8 5.8 12 3z"/>
+                        <path d="M7.2 7.2C6 9.8 6 12.6 7.4 14.8c1 1.6 2.5 2.5 4.1 2.9-.8-1.8-1.1-3.9-.8-6.1-.4-1.6-1.6-3.2-3.5-4.4z" opacity="0.88"/>
+                        <path d="M16.8 7.2c-1.9 1.2-3.1 2.8-3.5 4.4.3 2.2 0 4.3-.8 6.1 1.6-.4 3.1-1.3 4.1-2.9 1.4-2.2 1.4-5 .2-7.6z" opacity="0.88"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    Đất Sen Hồng
+                    <small>Giáo dục địa phương 7</small>
+                </span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#trang-chu">Trang chủ</a></li>
+                <li><a href="#muc-tieu">Mục tiêu</a></li>
+                <li><a href="#on-tap">Ôn tập</a></li>
+                <li><a href="#tong-ket">Tổng kết</a></li>
+            </ul>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span class="nav-progress-pill" id="nav-progress">0/20 câu</span>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. TRANG CHỦ -->
+        <section id="trang-chu" class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#d81b60" aria-hidden="true">
+                            <path d="M12 2l2.6 6.2L21 9l-5 4.3L17.5 20 12 16.5 6.5 20 8 13.3 3 9l6.4-.8z"/>
+                        </svg>
+                        <span>Học liệu số 100% Offline • Đồng Tháp</span>
+                    </div>
+                    <h1>ÔN TẬP <span>GIÁO DỤC ĐỊA PHƯƠNG</span> KHỐI 7 CUỐI HỌC KỲ 1</h1>
+                    <p>
+                        Chào mừng các em đến với website học tập tương tác chủ đề <strong>Đất Sen Hồng</strong>!
+                        Cùng ôn lại những kiến thức thú vị về phong trào Mĩ thuật Đồng Tháp, di sản kiến trúc,
+                        làng nghề truyền thống và trách nhiệm bảo tồn văn hóa quê hương qua 20 câu hỏi trắc nghiệm chuẩn.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="hero-stat-card">
+                            <strong>20</strong>
+                            <span>Câu hỏi chuẩn</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong>10.0</strong>
+                            <span>Thang điểm</span>
+                        </div>
+                        <div class="hero-stat-card">
+                            <strong>0.5đ</strong>
+                            <span>Mỗi câu đúng</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#on-tap" class="btn btn-primary">
+                            <span>Bắt đầu ngay</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </a>
+                        <a href="#muc-tieu" class="btn btn-outline">Xem mục tiêu ôn tập</a>
+                    </div>
+                </div>
+
+                <!-- Hình minh họa Hoa sen nghệ thuật SVG nhúng trực tiếp -->
+                <div class="hero-art">
+                    <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa hoa sen hồng Đồng Tháp">
+                        <defs>
+                            <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fff8e1"/>
+                                <stop offset="50%" stop-color="#fce4ec"/>
+                                <stop offset="100%" stop-color="#e8f5e9"/>
+                            </linearGradient>
+                            <linearGradient id="waterBg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#66bb6a"/>
+                                <stop offset="100%" stop-color="#1b5e20"/>
+                            </linearGradient>
+                            <linearGradient id="lotusDeep" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f48fb1"/>
+                                <stop offset="55%" stop-color="#ec407a"/>
+                                <stop offset="100%" stop-color="#b0124a"/>
+                            </linearGradient>
+                            <linearGradient id="lotusLight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fce4ec"/>
+                                <stop offset="100%" stop-color="#ec407a"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Bầu trời -->
+                        <rect width="420" height="320" fill="url(#skyBg)"/>
+                        <!-- Mặt trời -->
+                        <circle cx="332" cy="74" r="40" fill="#f59e0b" opacity="0.24"/>
+                        <circle cx="332" cy="74" r="24" fill="#f59e0b" opacity="0.85"/>
+                        <!-- Cánh chim -->
+                        <path d="M72 68 Q82 58 92 68 Q102 58 112 68" fill="none" stroke="#b0124a" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                        <path d="M124 52 Q132 45 140 52 Q148 45 156 52" fill="none" stroke="#1b5e20" stroke-width="1.8" stroke-linecap="round" opacity="0.4"/>
+                        <!-- Mặt hồ sen -->
+                        <rect x="0" y="198" width="420" height="122" fill="url(#waterBg)"/>
+                        <!-- Gợn sóng -->
+                        <path d="M24 226 Q62 218 100 226" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.35"/>
+                        <path d="M312 222 Q352 214 392 222" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.32"/>
+                        <path d="M70 294 Q140 286 210 294" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.28"/>
+                        <!-- Lá sen trái & phải -->
+                        <ellipse cx="108" cy="242" rx="70" ry="22" fill="#2e7d32"/>
+                        <path d="M108 242 L58 228 M108 242 L156 232 M108 242 L108 262" stroke="#a5d6a7" stroke-width="1.4" opacity="0.5"/>
+                        <ellipse cx="318" cy="246" rx="64" ry="20" fill="#2e7d32" opacity="0.95"/>
+                        <path d="M318 246 L272 238 M318 246 L362 234" stroke="#a5d6a7" stroke-width="1.4" opacity="0.5"/>
+                        <!-- Nụ sen -->
+                        <path d="M294 234 Q298 192 308 170" stroke="#1b5e20" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <path d="M308 176 C294 156 296 134 310 120 C324 134 324 156 308 176 Z" fill="url(#lotusDeep)"/>
+                        <!-- Cuống sen chính -->
+                        <path d="M210 268 Q206 215 210 184" stroke="#1b5e20" stroke-width="7" fill="none" stroke-linecap="round"/>
+                        <!-- Bông sen hồng trung tâm -->
+                        <g transform="translate(210, 178)">
+                            <path d="M0 18 C-52 24 -88 -2 -98 -30 C-66 -32 -32 -16 0 18 Z" fill="url(#lotusLight)"/>
+                            <path d="M0 18 C52 24 88 -2 98 -30 C66 -32 32 -16 0 18 Z" fill="url(#lotusLight)"/>
+                            <path d="M0 18 C-48 6 -72 -28 -66 -66 C-34 -54 -14 -24 0 18 Z" fill="url(#lotusDeep)"/>
+                            <path d="M0 18 C48 6 72 -28 66 -66 C34 -54 14 -24 0 18 Z" fill="url(#lotusDeep)"/>
+                            <path d="M0 18 C-30 -6 -38 -50 -26 -84 C-6 -60 4 -26 0 18 Z" fill="url(#lotusLight)"/>
+                            <path d="M0 18 C30 -6 38 -50 26 -84 C6 -60 -4 -26 0 18 Z" fill="url(#lotusLight)"/>
+                            <path d="M0 18 C-26 -12 -28 -60 0 -96 C28 -60 26 -12 0 18 Z" fill="url(#lotusDeep)"/>
+                            <!-- Nhụy vàng -->
+                            <ellipse cx="0" cy="4" rx="18" ry="8" fill="#f59e0b"/>
+                            <circle cx="-7" cy="2" r="2.1" fill="#b45309"/>
+                            <circle cx="0" cy="0" r="2.1" fill="#b45309"/>
+                            <circle cx="7" cy="2" r="2.1" fill="#b45309"/>
+                        </g>
+                        <!-- Nhãn thương hiệu -->
+                        <rect x="115" y="268" width="190" height="32" rx="16" fill="rgba(255,255,255,0.92)"/>
+                        <text x="210" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#b0124a">ĐỒNG THÁP • ĐẤT SEN HỒNG</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MỤC TIÊU ÔN TẬP -->
+        <section id="muc-tieu" class="objectives-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Định hướng kiến thức</span>
+                    <h2>Mục tiêu ôn tập</h2>
+                    <p>Nắm vững 3 nhóm kiến thức trọng tâm để tự tin hoàn thành bài kiểm tra cuối học kỳ 1.</p>
+                </div>
+
+                <div class="objectives-grid">
+                    <article class="obj-card">
+                        <div class="obj-num">1</div>
+                        <h3>Mĩ thuật Đồng Tháp</h3>
+                        <p>Hiểu về lịch sử phát triển sau năm 1975, vai trò của Phân hội Mĩ thuật Đồng Tháp, các lĩnh vực sáng tác, triển lãm và hình ảnh thương hiệu văn hóa <strong>Đất Sen Hồng</strong>.</p>
+                    </article>
+
+                    <article class="obj-card green-theme">
+                        <div class="obj-num">2</div>
+                        <h3>Di sản kiến trúc & Phi vật thể</h3>
+                        <p>Nhận diện giá trị Nhà cổ Huỳnh Thủy Lê, Kiến An Cung, các nghề thủ công truyền thống, Hò Đồng Tháp, Làng hoa Sa Đéc và Nghệ thuật Đờn ca tài tử Nam Bộ.</p>
+                    </article>
+
+                    <article class="obj-card amber-theme">
+                        <div class="obj-num">3</div>
+                        <h3>Bảo tồn & Phát huy di sản</h3>
+                        <p>Rèn luyện ý thức giữ gìn di tích lịch sử – văn hóa, ứng xử văn minh khi tham quan và tự hào quảng bá bản sắc quê hương Đồng Tháp.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KHU VỰC ÔN TẬP TƯƠNG TÁC -->
+        <section id="on-tap">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag pink">20 câu hỏi trắc nghiệm</span>
+                    <h2>Ôn tập tương tác</h2>
+                    <p>Lựa chọn chế độ <strong>Luyện tập</strong> để xem giải thích ngay từng câu, hoặc <strong>Kiểm tra thử</strong> để nộp bài và chấm điểm toàn bài.</p>
+                </div>
+
+                <div class="control-panel">
+                    <div class="mode-bar">
+                        <div class="mode-switch" role="tablist" aria-label="Chế độ làm bài">
+                            <button type="button" class="mode-btn active" id="mode-practice-btn">Luyện tập</button>
+                            <button type="button" class="mode-btn" id="mode-exam-btn">Kiểm tra thử</button>
+                        </div>
+                        <button type="button" class="btn btn-green btn-sm" id="submit-top-btn">Nộp bài &amp; Chấm điểm</button>
+                    </div>
+
+                    <div class="mode-desc" id="mode-desc">
+                        Chế độ <strong>Luyện tập</strong>: Chọn đáp án và nhấn <strong>"Kiểm tra đáp án"</strong> ngay tại mỗi câu để biết đúng/sai và đọc giải thích chi tiết.
+                    </div>
+
+                    <div class="progress-header">
+                        <span>Tiến độ làm bài</span>
+                        <span id="progress-text">Đã trả lời 0/20 câu (0%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+
+                    <div class="q-map-title">
+                        <span>Bảng số câu (1–20) — Nhấn để nhảy nhanh:</span>
+                        <span>Xanh: Đúng • Đỏ: Sai • Hồng: Đã chọn</span>
+                    </div>
+                    <div class="q-map" id="q-map"></div>
+                </div>
+
+                <div class="filter-banner" id="filter-banner">
+                    <span id="filter-text">Đang lọc xem các câu trả lời sai.</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="clear-filter-btn">Hiện lại tất cả 20 câu</button>
+                </div>
+
+                <!-- Danh sách câu hỏi render bằng Vanilla JS -->
+                <div class="quiz-list" id="quiz-list"></div>
+
+                <div class="submit-bottom-wrap">
+                    <button type="button" class="btn btn-primary" id="submit-bottom-btn">Nộp bài &amp; Xem kết quả tổng kết</button>
+                    <p>Mỗi câu trả lời đúng được 0.5 điểm (Tổng điểm: 10.0 điểm).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TỔNG KẾT & ĐÁNH GIÁ CUỐI BÀI -->
+        <section id="tong-ket" class="summary-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag amber">Kết quả &amp; Đánh giá</span>
+                    <h2>Tổng kết cuối bài</h2>
+                    <p>Học sinh đạt từ <strong>5.0 điểm trở lên</strong> xếp loại <strong>Đạt</strong>; dưới 5.0 điểm xếp loại <strong>Chưa đạt</strong>.</p>
+                </div>
+
+                <div class="summary-card">
+                    <!-- Biểu đồ vòng tròn SVG thuần -->
+                    <div class="chart-wrap">
+                        <div class="donut-box">
+                            <svg class="donut-svg" viewBox="0 0 200 200" aria-label="Biểu đồ tỷ lệ đúng sai">
+                                <circle class="donut-bg" cx="100" cy="100" r="80"/>
+                                <circle class="donut-correct" id="donut-correct" cx="100" cy="100" r="80" stroke-dasharray="0 502.65"/>
+                                <circle class="donut-wrong" id="donut-wrong" cx="100" cy="100" r="80" stroke-dasharray="0 502.65" stroke-dashoffset="0"/>
+                            </svg>
+                            <div class="donut-center">
+                                <span class="donut-sub">Tổng điểm</span>
+                                <span class="donut-score" id="score-value">0.0</span>
+                                <span class="donut-sub">/ 10.0 điểm</span>
+                            </div>
+                        </div>
+                        <div class="rank-pill" id="rank-pill">Chưa nộp bài</div>
+                    </div>
+
+                    <!-- Thống kê & Nút hành động -->
+                    <div>
+                        <div class="summary-stats">
+                            <div class="stat-box c">
+                                <strong id="stat-correct">0</strong>
+                                <span>Câu đúng</span>
+                            </div>
+                            <div class="stat-box w">
+                                <strong id="stat-wrong">0</strong>
+                                <span>Câu sai</span>
+                            </div>
+                            <div class="stat-box u">
+                                <strong id="stat-unanswered">20</strong>
+                                <span>Chưa trả lời</span>
+                            </div>
+                        </div>
+
+                        <div class="comment-box">
+                            <h3 id="comment-title">Hãy hoàn thành bài ôn tập nhé!</h3>
+                            <p id="comment-text">Chọn đáp án cho 20 câu hỏi trắc nghiệm ở phần Ôn tập rồi nhấn "Nộp bài &amp; Chấm điểm" để xem xếp loại và nhận xét chi tiết.</p>
+                        </div>
+
+                        <div class="summary-actions">
+                            <button type="button" class="btn btn-danger-outline" id="filter-wrong-btn">Lọc xem câu sai</button>
+                            <button type="button" class="btn btn-green" id="reset-btn">Làm lại từ đầu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>ÔN TẬP GIÁO DỤC ĐỊA PHƯƠNG KHỐI 7 CUỐI HỌC KỲ 1</strong>
+        <p>Tỉnh Đồng Tháp • Thiết kế 100% Offline, chạy độc lập trên máy tính, điện thoại, máy tính bảng và Smart TV</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // =========================================================
+        // NGÂN HÀNG 20 CÂU HỎI CHUẨN TỪ TÀI LIỆU NGUỒN
+        // =========================================================
+        const QUESTIONS = [
+            {
+                id: 1,
+                text: "Phong trào Mĩ thuật Đồng Tháp bước vào giai đoạn phát triển mới sau sự kiện lịch sử nào?",
+                options: [
+                    "Cách mạng tháng Tám năm 1945.",
+                    "Giải phóng miền Nam, thống nhất đất nước năm 1975.",
+                    "Chiến thắng Điện Biên Phủ năm 1954.",
+                    "Chiến thắng Ấp Bắc."
+                ],
+                answer: 1,
+                explain: "Sau sự kiện Giải phóng miền Nam, thống nhất đất nước năm 1975, phong trào Mĩ thuật Đồng Tháp bước vào giai đoạn phát triển mới."
+            },
+            {
+                id: 2,
+                text: "Phân hội Mĩ thuật Đồng Tháp trực thuộc tổ chức nào?",
+                options: [
+                    "Hội Văn học Nghệ thuật tỉnh.",
+                    "Sở Giáo dục và Đào tạo.",
+                    "Sở Du lịch.",
+                    "Hội Khuyến học tỉnh."
+                ],
+                answer: 0,
+                explain: "Phân hội Mĩ thuật Đồng Tháp trực thuộc Hội Văn học Nghệ thuật tỉnh."
+            },
+            {
+                id: 3,
+                text: "Mục đích chính của việc thành lập Phân hội Mĩ thuật Đồng Tháp là gì?",
+                options: [
+                    "Tổ chức các hoạt động thể thao.",
+                    "Đào tạo vận động viên nghệ thuật.",
+                    "Quy tụ, kết nối các lực lượng sáng tác mĩ thuật.",
+                    "Phát triển hoạt động kinh doanh."
+                ],
+                answer: 2,
+                explain: "Mục đích chính của việc thành lập Phân hội Mĩ thuật Đồng Tháp là quy tụ, kết nối các lực lượng sáng tác mĩ thuật."
+            },
+            {
+                id: 4,
+                text: "Các họa sĩ Đồng Tháp thường tham gia những triển lãm mĩ thuật nào?",
+                options: [
+                    "Triển lãm Mĩ thuật Khu vực VIII và Triển lãm Mĩ thuật Toàn quốc.",
+                    "Triển lãm Mĩ thuật Quốc tế.",
+                    "Triển lãm tranh thiếu nhi.",
+                    "Triển lãm sản phẩm công nghiệp."
+                ],
+                answer: 0,
+                explain: "Các họa sĩ Đồng Tháp thường tham gia Triển lãm Mĩ thuật Khu vực VIII và Triển lãm Mĩ thuật Toàn quốc."
+            },
+            {
+                id: 5,
+                text: "Mĩ thuật Đồng Tháp phát triển ở những lĩnh vực nào?",
+                options: [
+                    "Hội họa, đồ họa, điêu khắc và phù điêu.",
+                    "Âm nhạc, múa và sân khấu.",
+                    "Điện ảnh và nhiếp ảnh.",
+                    "Kiến trúc và thời trang."
+                ],
+                answer: 0,
+                explain: "Mĩ thuật Đồng Tháp phát triển ở các lĩnh vực: hội họa, đồ họa, điêu khắc và phù điêu."
+            },
+            {
+                id: 6,
+                text: "Đề tài sáng tác của các họa sĩ Đồng Tháp từ năm 1975 đến nay có sự thay đổi như thế nào?",
+                options: [
+                    "Chỉ tập trung vào phong cảnh nước ngoài.",
+                    "Chỉ phản ánh cuộc sống thành thị.",
+                    "Từ đề tài đấu tranh cách mạng mở rộng sang đời sống văn hóa, xã hội và biển đảo quê hương.",
+                    "Chỉ sáng tác tranh chân dung."
+                ],
+                answer: 2,
+                explain: "Đề tài sáng tác mở rộng từ đấu tranh cách mạng sang đời sống văn hóa, xã hội và biển đảo quê hương."
+            },
+            {
+                id: 7,
+                text: "Hình ảnh nào sau đây thường được các họa sĩ trẻ Đồng Tháp đưa vào tác phẩm sáng tác?",
+                options: [
+                    "Hoa sen, làng hoa Sa Đéc, Tràm Chim.",
+                    "Tháp Eiffel, Vạn Lý Trường Thành.",
+                    "Núi tuyết và sa mạc.",
+                    "Những công trình cổ ở châu Âu."
+                ],
+                answer: 0,
+                explain: "Các họa sĩ trẻ Đồng Tháp thường đưa hình ảnh đặc trưng như hoa sen, làng hoa Sa Đéc, Tràm Chim vào tác phẩm."
+            },
+            {
+                id: 8,
+                text: "Thương hiệu văn hóa đặc trưng của Đồng Tháp được nhắc đến trong bài là gì?",
+                options: [
+                    "Đất Chín Rồng.",
+                    "Đất Sen Hồng.",
+                    "Đất Võ.",
+                    "Đất Tây Đô."
+                ],
+                answer: 1,
+                explain: "Thương hiệu văn hóa đặc trưng của Đồng Tháp là \"Đất Sen Hồng\"."
+            },
+            {
+                id: 9,
+                text: "Ngoài sáng tác và trưng bày tranh, các nghệ sĩ trẻ Đồng Tháp còn đưa mĩ thuật ứng dụng vào đời sống thông qua hoạt động nào?",
+                options: [
+                    "Vẽ tranh bích họa, thiết kế không gian du lịch và sáng tác biểu trưng văn hóa.",
+                    "Tổ chức thi đấu thể thao.",
+                    "Sản xuất chương trình truyền hình.",
+                    "Tổ chức biểu diễn ca nhạc."
+                ],
+                answer: 0,
+                explain: "Các nghệ sĩ trẻ đưa mĩ thuật ứng dụng vào đời sống qua việc vẽ tranh bích họa, thiết kế không gian du lịch và sáng tác biểu trưng văn hóa."
+            },
+            {
+                id: 10,
+                text: "Đóng góp quan trọng của phong trào Mĩ thuật Đồng Tháp đối với quê hương là gì?",
+                options: [
+                    "Chỉ phục vụ hoạt động giải trí.",
+                    "Góp phần nâng cao giá trị thẩm mĩ và quảng bá hình ảnh con người, quê hương Đồng Tháp.",
+                    "Chỉ giới thiệu các tác phẩm ở địa phương.",
+                    "Thay thế các loại hình nghệ thuật khác."
+                ],
+                answer: 1,
+                explain: "Phong trào Mĩ thuật Đồng Tháp góp phần nâng cao giá trị thẩm mĩ và quảng bá hình ảnh con người, quê hương Đồng Tháp."
+            },
+            {
+                id: 11,
+                text: "Điểm nổi bật trong nghệ thuật kiến trúc của Nhà cổ Huỳnh Thủy Lê (Sa Đéc) là gì?",
+                options: [
+                    "Kiến trúc nhà rông truyền thống vùng Tây Nguyên.",
+                    "Kiến trúc hoàn toàn bằng đá ong cổ.",
+                    "Sự giao thoa độc đáo giữa kiến trúc truyền thống Việt Nam và kiến trúc Pháp.",
+                    "Kiến trúc cung đình Huế thu nhỏ."
+                ],
+                answer: 2,
+                explain: "Nhà cổ Huỳnh Thủy Lê (Sa Đéc) nổi bật bởi sự giao thoa độc đáo giữa kiến trúc truyền thống Việt Nam và kiến trúc Pháp."
+            },
+            {
+                id: 12,
+                text: "Công trình Kiến An Cung (Chùa Ông Quách) ở Sa Đéc tiêu biểu cho loại hình di sản kiến trúc nào?",
+                options: [
+                    "Kiến trúc nhà thờ Công giáo kiểu Gothic",
+                    "Kiến trúc đình làng Bắc Bộ",
+                    "Kiến trúc lăng tẩm triều Nguyễn",
+                    "Kiến trúc cổ của cộng đồng người Hoa với nghệ thuật chạm khắc gỗ, ghép sành sứ tinh xảo"
+                ],
+                answer: 3,
+                explain: "Kiến An Cung (Chùa Ông Quách) tiêu biểu cho kiến trúc cổ của cộng đồng người Hoa với nghệ thuật chạm khắc gỗ, ghép sành sứ tinh xảo."
+            },
+            {
+                id: 13,
+                text: "Những nghề thủ công truyền thống nào của vùng Đồng Tháp cũ đã được công nhận là Di sản văn hóa phi vật thể quốc gia?",
+                options: [
+                    "Nghề làm gốm Bát Tràng và dệt lụa Vạn Phúc.",
+                    "Nghề chạm bạc Đồng Xâm và đúc đồng Đại Bái.",
+                    "Nghề dệt chiếu Định Yên, nghề làm nem Lai Vung, nghề làm bột Sa Đéc và nghề đóng xuồng ghe Long Hậu.",
+                    "Nghề làm nón lá Huế và tranh làng Sình."
+                ],
+                answer: 2,
+                explain: "Các nghề đó gồm: dệt chiếu Định Yên, làm nem Lai Vung, làm bột Sa Đéc và đóng xuồng ghe Long Hậu."
+            },
+            {
+                id: 14,
+                text: "Di sản văn hóa phi vật thể nào hiện diện khắp tỉnh Đồng Tháp sau hợp nhất đã được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại?",
+                options: [
+                    "Nghệ thuật Đờn ca tài tử Nam Bộ",
+                    "Dân ca Quan họ Bắc Ninh",
+                    "Nhã nhạc cung đình Huế",
+                    "Không gian văn hóa Cồng chiêng Tây Nguyên"
+                ],
+                answer: 0,
+                explain: "Nghệ thuật Đờn ca tài tử Nam Bộ đã được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại."
+            },
+            {
+                id: 15,
+                text: "Hành động nào sau đây vi phạm quy định về bảo vệ di tích lịch sử – văn hóa?",
+                options: [
+                    "Chụp ảnh lưu niệm ở khu vực được phép và giữ gìn vệ sinh chung.",
+                    "Khắc tên, viết vẽ bậy lên tường, cột gỗ hoặc hiện vật trong khu di tích.",
+                    "Lắng nghe hướng dẫn viên thuyết minh về lịch sử di tích.",
+                    "Đóng góp ý kiến xây dựng cảnh quan xanh – sạch – đẹp cho di tích."
+                ],
+                answer: 1,
+                explain: "Khắc tên, viết vẽ bậy lên tường, cột gỗ hoặc hiện vật trong khu di tích là hành động vi phạm quy định bảo vệ di tích."
+            },
+            {
+                id: 16,
+                text: "Hò Đồng Tháp thường được người dân cất lên trong hoàn cảnh lao động nào?",
+                options: [
+                    "Khi cấy lúa, gặt lúa, chèo xuồng trên sông nước Đồng Tháp Mười để xua tan mệt nhọc và gửi gắm tình cảm",
+                    "Trong các nghi lễ cúng trang nghiêm",
+                    "Khi đi săn bắt thú rừng trên núi cao",
+                    "Trong các buổi lễ hội đua bò Bảy Núi"
+                ],
+                answer: 0,
+                explain: "Hò Đồng Tháp gắn với cảnh lao động cấy lúa, gặt lúa, chèo xuồng trên sông nước Đồng Tháp Mười để xua tan mệt nhọc và gửi gắm tình cảm."
+            },
+            {
+                id: 17,
+                text: "Làng hoa kiểng Sa Đéc có nét độc đáo gì trong phương thức canh tác truyền thống?",
+                options: [
+                    "Trồng hoa trên giàn cao phía trên mặt nước, người dân chèo xuồng chăm sóc hoa",
+                    "Trồng hoa trong nhà kính trên đỉnh núi cao",
+                    "Chỉ trồng duy nhất một loại hoa cúc vào dịp Tết",
+                    "Trồng hoa trên các ruộng bậc thang đá."
+                ],
+                answer: 0,
+                explain: "Làng hoa kiểng Sa Đéc độc đáo ở chỗ trồng hoa trên giàn cao phía trên mặt nước, người dân chèo xuồng chăm sóc hoa."
+            },
+            {
+                id: 18,
+                text: "Nếu thấy bạn cùng lớp định bẻ cành cây hoặc trèo lên tượng đài trong khu di tích để chụp ảnh, em nên làm gì?",
+                options: [
+                    "Nhắc nhở bạn dừng lại, giải thích rằng hành động đó làm hư hại cảnh quan di tích và thiếu tôn trọng di tích lịch sử",
+                    "Cổ vũ và chụp giúp bạn thật nhiều ảnh để đăng lên mạng xã hội",
+                    "Làm ngơ vì cho rằng không phải trách nhiệm của mình",
+                    "Trèo lên chụp ảnh cùng bạn cho vui"
+                ],
+                answer: 0,
+                explain: "Cần nhắc nhở bạn dừng lại và giải thích để cùng nhau bảo vệ cảnh quan, tôn trọng di tích lịch sử."
+            },
+            {
+                id: 19,
+                text: "Tại sao nói bảo tồn và phát huy giá trị di sản văn hóa phải luôn đi đôi với nhau?",
+                options: [
+                    "Vì bảo tồn tốn kém nên phải phá bỏ di tích cũ để xây mới hoàn toàn",
+                    "Vì chỉ cần phát huy du lịch là đủ, không cần tốn công bảo tồn hiện vật",
+                    "Vì hai hoạt động này hoàn toàn tách biệt, không liên quan đến nhau",
+                    "Bảo tồn giúp giữ gìn tính nguyên gốc và giá trị lịch sử; phát huy giúp di sản sống động trong đời sống hôm nay, tạo nguồn lực để tiếp tục bảo tồn"
+                ],
+                answer: 3,
+                explain: "Bảo tồn giữ gìn tính nguyên gốc và giá trị lịch sử; phát huy giúp di sản sống động trong đời sống hôm nay và tạo nguồn lực để tiếp tục bảo tồn."
+            },
+            {
+                id: 20,
+                text: "Thái độ đúng đắn nhất của học sinh lớp 7 đối với di sản văn hóa trên toàn tỉnh Đồng Tháp (bao gồm cả vùng Đồng Tháp cũ và Tiền Giang cũ) là gì?",
+                options: [
+                    "Chỉ tìm hiểu di sản khi sắp đến kỳ kiểm tra lấy điểm.",
+                    "Chỉ quan tâm đến các di tích nằm gần nhà mình, không tìm hiểu vùng khác.",
+                    "Cho rằng việc bảo tồn di sản chỉ là trách nhiệm của ngành văn hóa và người lớn tuổi.",
+                    "Trân trọng, tự hào về bản sắc chung của quê hương; chủ động tìm hiểu, giữ gìn và giới thiệu nét đẹp di sản đến mọi người."
+                ],
+                answer: 3,
+                explain: "Cần trân trọng, tự hào về bản sắc chung của quê hương; chủ động tìm hiểu, giữ gìn và giới thiệu nét đẹp di sản đến mọi người."
+            }
+        ];
+
+        const LETTERS = ["A", "B", "C", "D"];
+        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 80; // ~502.65
+
+        let state = {
+            mode: "practice",   // "practice" | "exam"
+            answers: {},        // { [questionId]: optionIndex }
+            checked: {},        // { [questionId]: true }
+            submitted: false,
+            filterWrong: false
+        };
+
+        // Tham chiếu DOM
+        const quizListEl = document.getElementById("quiz-list");
+        const qMapEl = document.getElementById("q-map");
+        const progressFillEl = document.getElementById("progress-fill");
+        const progressTextEl = document.getElementById("progress-text");
+        const navProgressEl = document.getElementById("nav-progress");
+        const modePracticeBtn = document.getElementById("mode-practice-btn");
+        const modeExamBtn = document.getElementById("mode-exam-btn");
+        const modeDescEl = document.getElementById("mode-desc");
+        const filterBannerEl = document.getElementById("filter-banner");
+        const toastEl = document.getElementById("toast");
+
+        let toastTimer = null;
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        }
+
+        // =========================================================
+        // CẬP NHẬT TIẾN ĐỘ, BẢNG SỐ CÂU & BIỂU ĐỒ TỔNG KẾT SVG
+        // =========================================================
+        function updateStatsAndSummary() {
+            const total = QUESTIONS.length;
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            QUESTIONS.forEach(q => {
+                const picked = state.answers[q.id];
+                const isChecked = !!state.checked[q.id];
+                if (picked !== undefined) answered++;
+                if (isChecked) {
+                    if (picked === q.answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const pct = Math.round((answered / total) * 100);
+            progressFillEl.style.width = pct + "%";
+            progressTextEl.textContent = `Đã trả lời ${answered}/${total} câu (${pct}%)`;
+            navProgressEl.textContent = `${answered}/${total} câu`;
+
+            // Render bảng số câu 1-20
+            qMapEl.innerHTML = "";
+            QUESTIONS.forEach(q => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "q-num-btn";
+                btn.textContent = q.id;
+                const picked = state.answers[q.id];
+                const isChecked = !!state.checked[q.id];
+
+                if (isChecked) {
+                    btn.classList.add(picked === q.answer ? "correct" : "wrong");
+                } else if (picked !== undefined) {
+                    btn.classList.add("answered");
+                }
+
+                btn.addEventListener("click", () => {
+                    if (state.filterWrong) {
+                        state.filterWrong = false;
+                        renderQuiz();
+                    }
+                    const card = document.getElementById("q-card-" + q.id);
+                    if (card) {
+                        card.scrollIntoView({ behavior: "smooth", block: "center" });
+                        card.classList.add("highlight");
+                        setTimeout(() => card.classList.remove("highlight"), 1100);
+                    }
+                });
+                qMapEl.appendChild(btn);
+            });
+
+            // Cập nhật biểu đồ vòng tròn SVG
+            const score = correct * 0.5;
+            document.getElementById("score-value").textContent = score.toFixed(1);
+            document.getElementById("stat-correct").textContent = correct;
+            document.getElementById("stat-wrong").textContent = wrong;
+            document.getElementById("stat-unanswered").textContent = total - answered;
+
+            const correctLen = (correct / total) * CIRCLE_CIRCUMFERENCE;
+            const wrongLen = (wrong / total) * CIRCLE_CIRCUMFERENCE;
+            const donutCorrect = document.getElementById("donut-correct");
+            const donutWrong = document.getElementById("donut-wrong");
+
+            donutCorrect.setAttribute("stroke-dasharray", `${correctLen} ${CIRCLE_CIRCUMFERENCE}`);
+            donutWrong.setAttribute("stroke-dasharray", `${wrongLen} ${CIRCLE_CIRCUMFERENCE}`);
+            donutWrong.setAttribute("stroke-dashoffset", `-${correctLen}`);
+
+            // Cập nhật xếp loại & nhận xét
+            const rankPill = document.getElementById("rank-pill");
+            const commentTitle = document.getElementById("comment-title");
+            const commentText = document.getElementById("comment-text");
+
+            if (!state.submitted && correct + wrong === 0) {
+                rankPill.className = "rank-pill";
+                rankPill.textContent = "Chưa nộp bài";
+                commentTitle.textContent = "Hãy hoàn thành bài ôn tập nhé!";
+                commentText.textContent = "Chọn đáp án cho 20 câu hỏi trắc nghiệm ở phần Ôn tập rồi nhấn \"Nộp bài & Chấm điểm\" để xem xếp loại và nhận xét chi tiết.";
+            } else if (score >= 8.0) {
+                rankPill.className = "rank-pill pass";
+                rankPill.textContent = "Xếp loại: Đạt (Xuất sắc)";
+                commentTitle.textContent = "Chúc mừng em đạt kết quả xuất sắc!";
+                commentText.textContent = `Em đạt ${score.toFixed(1)}/10.0 điểm (${correct}/20 câu đúng). Kiến thức về Mĩ thuật Đồng Tháp và Di sản văn hóa quê hương của em rất vững vàng.`;
+            } else if (score >= 5.0) {
+                rankPill.className = "rank-pill pass";
+                rankPill.textContent = "Xếp loại: Đạt";
+                commentTitle.textContent = "Em đã Đạt yêu cầu ôn tập!";
+                commentText.textContent = `Em đạt ${score.toFixed(1)}/10.0 điểm (${correct}/20 câu đúng). Hãy bấm "Lọc xem câu sai" để ôn kỹ hơn những câu chưa đúng nhé.`;
+            } else {
+                rankPill.className = "rank-pill fail";
+                rankPill.textContent = "Xếp loại: Chưa đạt";
+                commentTitle.textContent = "Cố gắng thêm một chút nữa em nhé!";
+                commentText.textContent = `Em đạt ${score.toFixed(1)}/10.0 điểm (${correct}/20 câu đúng). Hãy xem lại các câu sai, đọc kỹ giải thích và bấm "Làm lại từ đầu" để cải thiện điểm số.`;
+            }
+        }
+
+        // =========================================================
+        // RENDER DANH SÁCH CÂU HỎI
+        // =========================================================
+        function renderQuiz() {
+            const list = state.filterWrong
+                ? QUESTIONS.filter(q => state.checked[q.id] && state.answers[q.id] !== q.answer)
+                : QUESTIONS;
+
+            filterBannerEl.classList.toggle("show", state.filterWrong);
+            if (state.filterWrong) {
+                document.getElementById("filter-text").textContent = `Đang lọc xem ${list.length} câu trả lời sai.`;
+            }
+
+            quizListEl.innerHTML = "";
+
+            if (list.length === 0) {
+                quizListEl.innerHTML = `
+                    <div class="q-card" style="text-align:center; padding:36px 20px;">
+                        <h3 style="margin-bottom:8px;">Không có câu trả lời sai nào!</h3>
+                        <p style="color:#52606d; margin-bottom:16px;">Tuyệt vời! Bạn có thể quay lại xem toàn bộ 20 câu hỏi.</p>
+                        <button type="button" class="btn btn-green btn-sm" id="empty-clear-btn">Hiện lại tất cả 20 câu</button>
+                    </div>
+                `;
+                document.getElementById("empty-clear-btn").addEventListener("click", () => {
+                    state.filterWrong = false;
+                    renderQuiz();
+                });
+                updateStatsAndSummary();
+                return;
+            }
+
+            list.forEach(q => {
+                const picked = state.answers[q.id];
+                const isChecked = !!state.checked[q.id];
+                const isCorrect = isChecked && picked === q.answer;
+                const isWrong = isChecked && picked !== q.answer;
+
+                const card = document.createElement("article");
+                card.id = "q-card-" + q.id;
+                card.className = "q-card" + (isCorrect ? " correct" : isWrong ? " wrong" : "");
+
+                let statusHtml = `<span class="q-status">Chưa trả lời</span>`;
+                if (isCorrect) statusHtml = `<span class="q-status correct">Đúng (+0.5đ)</span>`;
+                else if (isWrong) statusHtml = `<span class="q-status wrong">Chưa đúng</span>`;
+                else if (picked !== undefined) statusHtml = `<span class="q-status selected">Đã chọn ${LETTERS[picked]}</span>`;
+
+                const optionsHtml = q.options.map((opt, idx) => {
+                    let cls = "opt-btn";
+                    if (isChecked) {
+                        if (idx === q.answer) cls += " correct";
+                        else if (idx === picked && idx !== q.answer) cls += " wrong";
+                    } else if (idx === picked) {
+                        cls += " selected";
+                    }
+                    return `
+                        <button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isChecked ? "disabled" : ""}>
+                            <span class="opt-letter">${LETTERS[idx]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                }).join("");
+
+                const checkBtnHtml = (state.mode === "practice" && !isChecked)
+                    ? `<div class="q-actions"><button type="button" class="btn btn-outline btn-sm check-btn" data-qid="${q.id}">Kiểm tra đáp án</button></div>`
+                    : "";
+
+                const feedbackHtml = isChecked
+                    ? `<div class="q-feedback ${isCorrect ? "correct" : "wrong"}">
+                        <strong>${isCorrect ? "Chính xác!" : "Chưa đúng!"} Đáp án đúng là ${LETTERS[q.answer]}.</strong>
+                        <p style="margin-top:4px;">${q.explain}</p>
+                       </div>`
+                    : "";
+
+                card.innerHTML = `
+                    <div class="q-top">
+                        <span class="q-badge">Câu ${q.id} / 20</span>
+                        ${statusHtml}
+                    </div>
+                    <h3 class="q-title">${q.text}</h3>
+                    <div class="options">${optionsHtml}</div>
+                    ${checkBtnHtml}
+                    ${feedbackHtml}
+                `;
+                quizListEl.appendChild(card);
+            });
+
+            // Gắn sự kiện chọn đáp án
+            quizListEl.querySelectorAll(".opt-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const qid = Number(btn.getAttribute("data-qid"));
+                    const idx = Number(btn.getAttribute("data-idx"));
+                    if (state.checked[qid]) return;
+                    state.answers[qid] = idx;
+                    renderQuiz();
+                });
+            });
+
+            // Gắn sự kiện kiểm tra từng câu (chế độ Luyện tập)
+            quizListEl.querySelectorAll(".check-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const qid = Number(btn.getAttribute("data-qid"));
+                    if (state.answers[qid] === undefined) {
+                        showToast("Em hãy chọn một đáp án trước khi kiểm tra nhé!");
+                        return;
+                    }
+                    state.checked[qid] = true;
+                    const q = QUESTIONS.find(item => item.id === qid);
+                    if (state.answers[qid] === q.answer) {
+                        showToast(`Câu ${qid}: Chính xác (+0.5 điểm)!`);
+                    } else {
+                        showToast(`Câu ${qid}: Chưa đúng, xem giải thích nhé.`);
+                    }
+                    renderQuiz();
+                });
+            });
+
+            updateStatsAndSummary();
+        }
+
+        // =========================================================
+        // HIỆU ỨNG ĂN MỪNG KHI ĐẠT ĐIỂM >= 8.0 (CSS/JS THUẦN)
+        // =========================================================
+        function launchCelebration() {
+            const layer = document.getElementById("celebration-layer");
+            layer.innerHTML = "";
+            const colors = ["#d81b60", "#ec407a", "#2e7d32", "#f59e0b", "#66bb6a", "#f8bbd0"];
+            for (let i = 0; i < 90; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 2 + 2.2) + "s";
+                piece.style.animationDelay = (Math.random() * 0.6) + "s";
+                layer.appendChild(piece);
+            }
+            setTimeout(() => { layer.innerHTML = ""; }, 5000);
+        }
+
+        // =========================================================
+        // CHUYỂN ĐỔI CHẾ ĐỘ, NỘP BÀI, LỌC CÂU SAI & LÀM LẠI
+        // =========================================================
+        function setMode(newMode) {
+            state.mode = newMode;
+            modePracticeBtn.classList.toggle("active", newMode === "practice");
+            modeExamBtn.classList.toggle("active", newMode === "exam");
+            if (newMode === "practice") {
+                modeDescEl.innerHTML = `Chế độ <strong>Luyện tập</strong>: Chọn đáp án và nhấn <strong>"Kiểm tra đáp án"</strong> ngay tại mỗi câu để biết đúng/sai và đọc giải thích chi tiết.`;
+            } else {
+                modeDescEl.innerHTML = `Chế độ <strong>Kiểm tra thử</strong>: Chọn đáp án cho cả 20 câu rồi nhấn <strong>"Nộp bài &amp; Chấm điểm"</strong> để xem điểm số và lời giải.`;
+            }
+            renderQuiz();
+        }
+
+        function submitAll() {
+            state.submitted = true;
+            state.filterWrong = false;
+            let correct = 0;
+            QUESTIONS.forEach(q => {
+                if (state.answers[q.id] !== undefined) {
+                    state.checked[q.id] = true;
+                    if (state.answers[q.id] === q.answer) correct++;
+                }
+            });
+            const score = correct * 0.5;
+            renderQuiz();
+            document.getElementById("tong-ket").scrollIntoView({ behavior: "smooth" });
+            showToast(`Đã nộp bài! Tổng điểm của em: ${score.toFixed(1)}/10.0`);
+            if (score >= 8.0) {
+                launchCelebration();
+            }
+        }
+
+        function resetAll() {
+            state = {
+                mode: state.mode,
+                answers: {},
+                checked: {},
+                submitted: false,
+                filterWrong: false
+            };
+            renderQuiz();
+            document.getElementById("on-tap").scrollIntoView({ behavior: "smooth" });
+            showToast("Đã làm lại từ đầu. Chúc em ôn tập tốt!");
+        }
+
+        // Gắn sự kiện các nút điều khiển
+        modePracticeBtn.addEventListener("click", () => setMode("practice"));
+        modeExamBtn.addEventListener("click", () => setMode("exam"));
+        document.getElementById("submit-top-btn").addEventListener("click", submitAll);
+        document.getElementById("submit-bottom-btn").addEventListener("click", submitAll);
+        document.getElementById("reset-btn").addEventListener("click", resetAll);
+
+        document.getElementById("filter-wrong-btn").addEventListener("click", () => {
+            const wrongCount = QUESTIONS.filter(q => state.checked[q.id] && state.answers[q.id] !== q.answer).length;
+            if (wrongCount === 0) {
+                showToast("Hiện chưa có câu trả lời sai nào để lọc!");
+                return;
+            }
+            state.filterWrong = true;
+            renderQuiz();
+            document.getElementById("on-tap").scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("clear-filter-btn").addEventListener("click", () => {
+            state.filterWrong = false;
+            renderQuiz();
+        });
+
+        // Menu Mobile
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
+        navLinks.querySelectorAll("a").forEach(a => {
+            a.addEventListener("click", () => navLinks.classList.remove("open"));
+        });
+
+        // Khởi chạy ban đầu
+        renderQuiz();
+    </script>
+</body>
+</html>
